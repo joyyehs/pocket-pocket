@@ -185,7 +185,8 @@ async function translateToZhTW(text){
 
 async function fetchFallbackExamples(word, limit = 2) {
   try {
-    const url = `https://tatoeba.org/en/api_v0/search?from=eng&query=${encodeURIComponent(word)}&sort=relevance`;
+    const target = `https://tatoeba.org/en/api_v0/search?from=eng&query=${encodeURIComponent(word)}&sort=relevance`;
+    const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
     const res = await fetch(url);
     if (!res.ok) return [];
     const data = await res.json();
