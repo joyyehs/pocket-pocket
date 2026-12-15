@@ -6,15 +6,13 @@
 <title>pocket pocket</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap">
 <style>
-/* Light and airy: soft surfaces, pill shapes, hairline separation, one indigo accent; topic colour only on words and dots */
 :root{--bg:#f7f8fb;--card:#ffffff;--ink:#222736;--mute:#697084;--hair:#e6e8f0;--accent:#4a62d8;--onaccent:#fff;--soft:#eef0fb;--shadow:0 1px 2px rgba(34,39,54,.04),0 10px 32px rgba(34,39,54,.07);--danger:#c03d55;
 --c1:#c4465f;--c2:#9a6a0c;--c3:#1b7d68;--c4:#4a55c4;--c5:#1c75a8;--c6:#8a4bb5;--c7:#5b6478;
 --display:'Outfit','Noto Sans TC',system-ui,sans-serif;--body:'Noto Sans TC','Outfit',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111319;--card:#1a1d26;--ink:#e9ebf2;--mute:#9aa1b5;--hair:#2a2e3b;--accent:#93a4ff;--onaccent:#10132a;--soft:#232742;--shadow:0 10px 32px rgba(0,0,0,.35);--danger:#ff8fa3;--c1:#f48ca0;--c2:#e5b765;--c3:#6fd1b6;--c4:#a2abff;--c5:#72c2ee;--c6:#cda0ee;--c7:#aab3c8;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111319;--card:#1a1d26;--ink:#e9ebf2;--mute:#9aa1b5;--hair:#2a2e3b;--accent:#93a4ff;--onaccent:#10132a;--soft:#232742;--shadow:0 10px 32px rgba(0,0,0,.35);--danger:#ff8fa3;--c1:#f48ca0;--c2:#e5b765;--c3:#6fd1b6;--c4:#a2abff;--c5:#72c2ee;--c6:#cda0ee;--c7:#aab3c8;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--body)}
-.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 56px}
+.wrap{max-width:880px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -26,7 +24,7 @@ nav a{display:inline-flex;align-items:center;gap:7px;color:var(--mute);text-deco
 nav a[aria-current="page"]{background:var(--soft);color:var(--accent)}
 .note{margin:14px 0 0;padding:8px 16px;border-radius:14px;background:var(--soft)}
 main{margin-top:28px}
-h1{font:400 28px/1.3 var(--display);margin:0 0 18px;text-wrap:balance}
+h1{font:400 28px/1.3 var(--display);margin:0 0 18px}
 h2{font:500 17px/1.3 var(--display);margin:30px 0 10px;display:flex;align-items:center;gap:9px}
 .btn{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:8px 20px;font-weight:400;text-decoration:none;color:inherit;display:inline-block;white-space:nowrap}
 .btn.main{background:var(--accent);color:var(--onaccent)}
@@ -37,7 +35,6 @@ h2{font:500 17px/1.3 var(--display);margin:30px 0 10px;display:flex;align-items:
 .t1{--c:var(--c1)}.t2{--c:var(--c2)}.t3{--c:var(--c3)}.t4{--c:var(--c4)}.t5{--c:var(--c5)}.t6{--c:var(--c6)}.t7{--c:var(--c7)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
 nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* quick add */
 .quick{max-width:620px;margin:0 auto}
 .bar{display:flex;align-items:center;gap:8px;background:var(--card);box-shadow:var(--shadow);border-radius:99px;padding:6px 6px 6px 24px}
 .bar:focus-within{box-shadow:var(--shadow),0 0 0 2px var(--accent)}
@@ -48,21 +45,17 @@ nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;st
 .status{margin:6px 0 0;text-align:center;min-height:1.7em;display:flex;gap:4px 10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .status a{color:var(--accent)}
 .err{color:var(--danger)}
-/* word sphere */
 .cloud{position:relative;height:clamp(340px,58vh,520px);margin-top:8px;touch-action:pan-y;user-select:none;cursor:grab;overflow:hidden}
 .cloud a{position:absolute;left:0;top:0;white-space:nowrap;text-decoration:none;color:var(--c);font-family:var(--display);line-height:1.2;padding:2px 6px;border-radius:99px;will-change:transform}
 .cloud a:hover,.cloud a:focus-visible{background:var(--card);box-shadow:var(--shadow);opacity:1!important;z-index:999!important}
 .cloud span{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:var(--accent);pointer-events:none}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);pointer-events:none}
-/* form */
 input,select,textarea{width:100%;border:1px solid var(--hair);background:var(--card);padding:10px 14px;border-radius:14px;font-weight:300}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--soft)}
 textarea{resize:vertical;min-height:72px}
 form.edit{display:flex;flex-direction:column;gap:14px}
 label{display:flex;flex-direction:column;gap:4px;font-weight:400;font-size:14px;color:var(--mute);min-width:0}
 label>*{color:var(--ink);font-size:16px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-/* lists */
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .item{display:flex;gap:12px;align-items:baseline;padding:14px 18px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);color:inherit;text-decoration:none;min-width:0;transition:transform .15s}
 .item:hover{transform:translateY(-2px)}
@@ -75,7 +68,6 @@ label>*{color:var(--ink);font-size:16px}
 .az button{border:0;background:transparent;border-radius:99px;height:36px;font:400 15px var(--display)}
 .az button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent)}
 .az button:disabled{opacity:.25;cursor:default}
-/* detail + review */
 .sheet{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:30px clamp(18px,5vw,40px)}
 .big{font:300 clamp(34px,8vw,56px)/1.15 var(--display);overflow-wrap:anywhere}
 .tag{display:inline-flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
@@ -88,29 +80,30 @@ label>*{color:var(--ink);font-size:16px}
 .face{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
 @media (max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.bar{padding-left:18px}}
-@media (prefers-reduced-motion:reduce){.item{transition:none}}
+[hidden]{display:none!important}
 </style>
-
-<style>[hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <a class="logo" href="#home"><i aria-hidden="true"></i>pocket pocket</a>
-  <nav aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a><a href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="3"/><path d="M7 4h11a3 3 0 0 1 3 3v9"/></svg>Review</a></nav>
+  <nav aria-label="Main">
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
+    <a href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+    <a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="3"/><path d="M7 4h11a3 3 0 0 1 3 3v9"/></svg>Review</a>
+  </nav>
 </header>
 <div class="note" id="note" role="status" hidden></div>
 <main id="main"></main>
 </div>
 
 <script>
-// Local persistence via localStorage with sample words for first visit
 (()=>{
 const KEY='pocket-pocket-words';let cb=null,mem={};
-const SAMPLES={"resilience": {"word": "resilience", "pos": "n. 名詞", "meaning": "韌性；復原力", "topic": "生活", "ex1": "Learning a new field takes patience and resilience.", "ex1zh": "學習新領域需要耐心與韌性。", "ex2": "The resilience of the local community surprised everyone.", "ex2zh": "當地社區的復原力令所有人驚訝。", "createdAt": 1797293875531, "known": false, "demo": true}, "legislation": {"word": "legislation", "pos": "n. 名詞", "meaning": "立法；法規", "topic": "政治", "ex1": "The government introduced new legislation on data privacy.", "ex1zh": "政府推出了有關資料隱私的新法規。", "ex2": "The legislation was passed by a narrow margin.", "ex2zh": "這項法案以些微差距通過。", "createdAt": 1797293875531, "known": false, "demo": true}, "inflation": {"word": "inflation", "pos": "n. 名詞", "meaning": "通貨膨脹", "topic": "經濟", "ex1": "Inflation has pushed up the price of daily necessities.", "ex1zh": "通膨推高了日常必需品的價格。", "ex2": "The central bank raised interest rates to control inflation.", "ex2zh": "央行升息以控制通膨。", "createdAt": 1797293875531, "known": false, "demo": true}, "sustainable": {"word": "sustainable", "pos": "adj. 形容詞", "meaning": "永續的；可持續的", "topic": "環境", "ex1": "The company is looking for more sustainable packaging.", "ex1zh": "公司正在尋找更永續的包裝。", "ex2": "This pace of growth is not sustainable.", "ex2zh": "這種成長速度無法持續。", "createdAt": 1797293875531, "known": false, "demo": true}, "hypothesis": {"word": "hypothesis", "pos": "n. 名詞", "meaning": "假說；假設", "topic": "科學", "ex1": "The experiment was designed to test her hypothesis.", "ex1zh": "這個實驗是為了驗證她的假說。", "ex2": "There is little evidence to support that hypothesis.", "ex2zh": "幾乎沒有證據支持那個假說。", "createdAt": 1797293875531, "known": false, "demo": true}, "deploy": {"word": "deploy", "pos": "v. 動詞", "meaning": "部署", "topic": "科技", "ex1": "We plan to deploy the new version on Friday.", "ex1zh": "我們計畫在週五部署新版本。", "ex2": "The team deployed a chatbot to answer customer questions.", "ex2zh": "團隊部署了聊天機器人來回答顧客問題。", "createdAt": 1797293875531, "known": false, "demo": true}, "policy": {"word": "policy", "pos": "n. 名詞", "meaning": "政策", "topic": "政治", "ex1": "The new policy will take effect next month.", "ex1zh": "新政策下個月生效。", "ex2": "She disagrees with the company's remote work policy.", "ex2zh": "她不認同公司的遠距工作政策。", "createdAt": 1797296136363, "known": false, "demo": true}, "election": {"word": "election", "pos": "n. 名詞", "meaning": "選舉", "topic": "政治", "ex1": "The election will be held in November.", "ex1zh": "選舉將在十一月舉行。", "ex2": "He won the election by a large margin.", "ex2zh": "他以很大的差距贏得選舉。", "createdAt": 1797296136363, "known": false, "demo": true}, "diplomacy": {"word": "diplomacy", "pos": "n. 名詞", "meaning": "外交；交際手腕", "topic": "政治", "ex1": "The crisis was resolved through diplomacy.", "ex1zh": "這場危機透過外交解決。", "ex2": "Handling unhappy clients takes diplomacy.", "ex2zh": "應對不滿的客戶需要手腕。", "createdAt": 1797296136363, "known": false, "demo": true}, "revenue": {"word": "revenue", "pos": "n. 名詞", "meaning": "營收", "topic": "經濟", "ex1": "Revenue grew by ten percent this year.", "ex1zh": "今年營收成長百分之十。", "ex2": "Advertising is their main source of revenue.", "ex2zh": "廣告是他們的主要營收來源。", "createdAt": 1797296136363, "known": false, "demo": true}, "invest": {"word": "invest", "pos": "v. 動詞", "meaning": "投資", "topic": "經濟", "ex1": "They plan to invest in new equipment.", "ex1zh": "他們打算投資新設備。", "ex2": "It is worth investing time in your health.", "ex2zh": "花時間在健康上很值得。", "createdAt": 1797296136363, "known": false, "demo": true}, "supply-chain": {"word": "supply chain", "pos": "phr. 片語", "meaning": "供應鏈", "topic": "經濟", "ex1": "The storm disrupted the global supply chain.", "ex1zh": "暴風雨打亂了全球供應鏈。", "ex2": "We need a more reliable supply chain.", "ex2zh": "我們需要更可靠的供應鏈。", "createdAt": 1797296136363, "known": false, "demo": true}, "emission": {"word": "emission", "pos": "n. 名詞", "meaning": "排放物", "topic": "環境", "ex1": "The city aims to cut carbon emissions.", "ex1zh": "該市目標是減少碳排放。", "ex2": "Vehicle emissions affect air quality.", "ex2zh": "車輛廢氣影響空氣品質。", "createdAt": 1797296136363, "known": false, "demo": true}, "drought": {"word": "drought", "pos": "n. 名詞", "meaning": "乾旱", "topic": "環境", "ex1": "The drought damaged this year's crops.", "ex1zh": "乾旱損害了今年的作物。", "ex2": "Water was rationed during the drought.", "ex2zh": "乾旱期間實施限水。", "createdAt": 1797296136363, "known": false, "demo": true}, "biodiversity": {"word": "biodiversity", "pos": "n. 名詞", "meaning": "生物多樣性", "topic": "環境", "ex1": "Forests support rich biodiversity.", "ex1zh": "森林孕育豐富的生物多樣性。", "ex2": "Pollution is a threat to biodiversity.", "ex2zh": "污染威脅生物多樣性。", "createdAt": 1797296136363, "known": false, "demo": true}, "molecule": {"word": "molecule", "pos": "n. 名詞", "meaning": "分子", "topic": "科學", "ex1": "A water molecule has two hydrogen atoms.", "ex1zh": "一個水分子有兩個氫原子。", "ex2": "Scientists designed a new molecule.", "ex2zh": "科學家設計出一種新分子。", "createdAt": 1797296136363, "known": false, "demo": true}, "gravity": {"word": "gravity", "pos": "n. 名詞", "meaning": "重力", "topic": "科學", "ex1": "Gravity keeps the planets in orbit.", "ex1zh": "重力讓行星維持在軌道上。", "ex2": "Astronauts float where gravity feels weak.", "ex2zh": "太空人在感受不到重力時會漂浮。", "createdAt": 1797296136363, "known": false, "demo": true}, "algorithm": {"word": "algorithm", "pos": "n. 名詞", "meaning": "演算法", "topic": "科技", "ex1": "The app uses an algorithm to suggest songs.", "ex1zh": "這個程式用演算法推薦歌曲。", "ex2": "A better algorithm saved hours of work.", "ex2zh": "更好的演算法省下數小時工作。", "createdAt": 1797296136363, "known": false, "demo": true}, "interface": {"word": "interface", "pos": "n. 名詞", "meaning": "介面", "topic": "科技", "ex1": "The new interface is easy to use.", "ex1zh": "新介面很好用。", "ex2": "The two systems share a common interface.", "ex2zh": "兩個系統共用一個介面。", "createdAt": 1797296136363, "known": false, "demo": true}, "database": {"word": "database", "pos": "n. 名詞", "meaning": "資料庫", "topic": "科技", "ex1": "Customer records are stored in a database.", "ex1zh": "客戶紀錄存在資料庫裡。", "ex2": "We updated the database last night.", "ex2zh": "我們昨晚更新了資料庫。", "createdAt": 1797296136363, "known": false, "demo": true}, "commute": {"word": "commute", "pos": "v. 動詞", "meaning": "通勤", "topic": "生活", "ex1": "I commute to work by MRT.", "ex1zh": "我搭捷運通勤上班。", "ex2": "She commutes two hours every day.", "ex2zh": "她每天通勤兩小時。", "createdAt": 1797296136363, "known": false, "demo": true}, "cozy": {"word": "cozy", "pos": "adj. 形容詞", "meaning": "舒適溫馨的", "topic": "生活", "ex1": "The café has a cozy corner by the window.", "ex1zh": "咖啡廳靠窗有個舒適的角落。", "ex2": "A warm blanket makes the room feel cozy.", "ex2zh": "暖毯讓房間很溫馨。", "createdAt": 1797296136363, "known": false, "demo": true}, "serendipity": {"word": "serendipity", "pos": "n. 名詞", "meaning": "意外發現美好事物的運氣", "topic": "其他", "ex1": "Meeting her there was pure serendipity.", "ex1zh": "在那裡遇見她純屬美好的偶然。", "ex2": "Many discoveries come from serendipity.", "ex2zh": "許多發現來自意外的好運。", "createdAt": 1797296136363, "known": false, "demo": true}, "nuance": {"word": "nuance", "pos": "n. 名詞", "meaning": "細微差異", "topic": "其他", "ex1": "Translation often loses the nuance of a word.", "ex1zh": "翻譯常失去字詞的細微差異。", "ex2": "He explained the nuances of the rule.", "ex2zh": "他說明了這條規則的細節差異。", "createdAt": 1797296136363, "known": false, "demo": true}};
-const load=()=>{try{const v=localStorage.getItem(KEY);mem=v===null?{...SAMPLES}:JSON.parse(v)||{}}catch(e){if(!Object.keys(mem).length)mem={...SAMPLES}}return mem};
+const SAMPLES={"resilience":{"word":"resilience","pos":"n. 名詞","meaning":"韌性；復原力","topic":"生活","ex1":"Learning a new field takes patience and resilience.","ex1zh":"學習新領域需要耐心與韌性。","ex2":"","ex2zh":"","quote":"","source":"","createdAt":1797293875531,"known":false,"demo":true}};
+const load=()=>{try{const v=localStorage.getItem(KEY);mem=v===null?{...SAMPLES}:JSON.parse(v)||{}}catch(_){if(!Object.keys(mem).length)mem={...SAMPLES}}return mem};
 const emit=()=>cb&&cb({docs:Object.entries(load()).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
-const save=all=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){throw{code:'quota_exceeded'}}mem=all;emit()};
+const save=all=>{try{localStorage.setItem(KEY,JSON.stringify(all))}catch(_){throw{code:'quota_exceeded'}}mem=all;emit()};
 const db={collection:()=>({onSnapshot:next=>{cb=next;setTimeout(emit)}}),
 doc:path=>{const id=path.split('/')[1];return{
 set:async d=>save({...load(),[id]:d}),
@@ -126,14 +119,12 @@ const TOPICS=[['政治','t1'],['經濟','t2'],['環境','t3'],['科學','t4'],['
 const POS=['n. 名詞','v. 動詞','adj. 形容詞','adv. 副詞','prep. 介系詞','conj. 連接詞','phr. 片語','其他'];
 const TL={'政治':'Politics','經濟':'Economy','環境':'Environment','科學':'Science','科技':'Tech','生活':'Life','其他':'Other'};
 const PL={'n. 名詞':'noun','v. 動詞':'verb','adj. 形容詞':'adjective','adv. 副詞':'adverb','prep. 介系詞':'preposition','conj. 連接詞':'conjunction','phr. 片語':'phrase','其他':'other'};
+const POS_MAP={noun:'n. 名詞',verb:'v. 動詞',adjective:'adj. 形容詞',adverb:'adv. 副詞',preposition:'prep. 介系詞',conjunction:'conj. 連接詞'};
 const tl=t=>TL[t]||t, pl=p=>PL[p]||p||'';
 const $=(s,r=document)=>r.querySelector(s);
 const main=$('#main');
 const topic=t=>TOPICS.find(x=>x[0]===t)||TOPICS[6];
-let db=null,words=[],loaded=false;
-let mode='topic',pick='',letter='',query='';
-let deck=[],deckAt=0,flipped=false;
-let stopCloud=null,paintCloud=null,statusBox=null,statusNodes=[];
+let db=null,words=[],loaded=false,mode='topic',pick='',letter='',query='',deck=[],deckAt=0,flipped=false,stopCloud=null,paintCloud=null,statusBox=null,statusNodes=[];
 const busy=new Set();
 
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else if(k==='value')e.value=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c);return e}
@@ -143,153 +134,74 @@ const byWord=(a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'});
 function note(t){const n=$('#note');n.textContent=t||'';n.hidden=!t}
 function speakBtn(text){if(!('speechSynthesis'in window))return null;return h('button',{class:'btn',type:'button',onclick:()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}},'▶ Listen')}
 function empty(title,text){return h('div',{class:'empty'},h('h2',{style:'justify-content:center'},title),h('p',{},text),h('a',{class:'btn main',href:'#home'},'Add a word'))}
-function writeError(e){return e&&e.code==='quota_exceeded'?"Your word box is full. Delete a few words first.":e&&e.code==='invalid_argument'?'Not saved: only the owner of this word box can change it.':"That didn't save. Please try again."}
-
-/* ---------- shared ---------- */
+function writeError(e){return e&&e.code==='quota_exceeded'?"Your word box is full. Delete a few words first.":"That didn't save. Please try again."}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-const FIELDS=['pos','meaning','topic','ex1','ex1zh','ex2','ex2zh'];
-const incomplete=w=>!w.meaning||!w.ex1||!w.ex2;
+const incomplete=w=>!w.meaning;
 const link=id=>'#word-'+id;
 function setStatus(...nodes){statusNodes=nodes.filter(Boolean);if(statusBox)statusBox.replaceChildren(...statusNodes)}
 
-/* ---------- Free Dictionary API + MyMemory Translation API ---------- */
-const POS_MAP={
-  noun:'n. 名詞',
-  verb:'v. 動詞',
-  adjective:'adj. 形容詞',
-  adverb:'adv. 副詞',
-  preposition:'prep. 介系詞',
-  conjunction:'conj. 連接詞',
-  interjection:'其他',
-  pronoun:'其他',
-  determiner:'其他',
-  exclamation:'其他'
-};
-
-async function translateToZhTW(text){
-  const clean=(text||'').trim();
-  if(!clean)return '';
-  try{
-    const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|zh-TW`;
-    const res=await fetch(url);
-    if(!res.ok)return '';
-    const data=await res.json();
-    const translated=data?.responseData?.translatedText;
-    if(!translated||typeof translated!=='string')return '';
-    if(/MYMEMORY WARNING/i.test(translated))return '';
-    return translated.trim();
-  }catch(_){
-    return '';
-  }
+function fetchWithTimeout(url,ms=4500){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),ms);
+  return fetch(url,{signal:ctrl.signal}).finally(()=>clearTimeout(timer));
 }
 
-async function fetchFallbackExamples(word, limit = 2) {
-  try {
-    const target = `https://tatoeba.org/en/api_v0/search?from=eng&query=${encodeURIComponent(word)}&sort=relevance`;
-    const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const data = await res.json();
-    const list = [];
-    for (const item of (data.results || [])) {
-      const text = (item.text || '').trim();
-      if (text && text.length <= 140 && !list.includes(text)) {
-        list.push(text);
-        if (list.length >= limit) break;
-      }
-    }
-    return list;
-  } catch (_) {
-    return [];
-  }
-}
-
-async function fetchWordDetails(wordText){
+async function fetchBasicWord(wordText){
   const clean=wordText.trim();
-  const dictUrl=`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`;
-  const res=await fetch(dictUrl);
-  if(!res.ok){
-    return {found:false,pos:'',meaning:'',ex1:'',ex1zh:'',ex2:'',ex2zh:''};
-  }
-  const entries=await res.json();
-  if(!Array.isArray(entries)||!entries.length){
-    return {found:false,pos:'',meaning:'',ex1:'',ex1zh:'',ex2:'',ex2zh:''};
-  }
-
-  let rawPos='';
-  let firstDefEn='';
-  const examples=[];
-
-  for(const entry of entries){
-    for(const m of (entry.meanings||[])){
-      if(!rawPos&&m.partOfSpeech)rawPos=String(m.partOfSpeech).toLowerCase();
-      for(const d of (m.definitions||[])){
-        if(!firstDefEn&&d.definition)firstDefEn=String(d.definition).trim();
-        if(d.example&&examples.length<2){
-          const ex=String(d.example).trim();
-          if(!examples.includes(ex))examples.push(ex);
+  let rawPos='',defEn='',ex1='';
+  try{
+    const res=await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+    if(res.ok){
+      const entries=await res.json();
+      if(Array.isArray(entries)&&entries.length){
+        for(const entry of entries){
+          for(const m of (entry.meanings||[])){
+            if(!rawPos&&m.partOfSpeech)rawPos=String(m.partOfSpeech).toLowerCase();
+            for(const d of (m.definitions||[])){
+              if(!defEn&&d.definition)defEn=String(d.definition).trim();
+              if(!ex1&&d.example)ex1=String(d.example).trim();
+            }
+          }
         }
       }
-      if(examples.length>=2&&firstDefEn&&rawPos)break;
     }
-    if(examples.length>=2&&firstDefEn&&rawPos)break;
-  }
-
-  // 若字典例句不足 2 句，自動從 Tatoeba 補齊
-  if(examples.length<2){
-    const extra=await fetchFallbackExamples(clean,2-examples.length);
-    for(const ex of extra){
-      if(!examples.includes(ex)&&examples.length<2)examples.push(ex);
+  }catch(_){}
+  let meaning='';
+  try{
+    const q=encodeURIComponent(defEn||clean);
+    const tres=await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${q}&langpair=en|zh-TW`);
+    if(tres.ok){
+      const tdata=await tres.json();
+      const t=tdata?.responseData?.translatedText||'';
+      if(t&&!/MYMEMORY WARNING/i.test(t))meaning=t.trim();
     }
-  }
-
+  }catch(_){}
   const pos=POS_MAP[rawPos]||(clean.includes(' ')?'phr. 片語':(rawPos?'其他':''));
-  const ex1=examples[0]||'';
-  const ex2=examples[1]||'';
-
-  const [meaning,ex1zh,ex2zh]=await Promise.all([
-    translateToZhTW(firstDefEn||clean),
-    ex1?translateToZhTW(ex1):Promise.resolve(''),
-    ex2?translateToZhTW(ex2):Promise.resolve('')
-  ]);
-
-  return {found:true,pos,meaning,ex1,ex1zh,ex2,ex2zh};
+  return {pos,meaning,ex1};
 }
 
 async function enrich(ids){
   const list=ids.map(id=>words.find(w=>w.id===id)).filter(Boolean);
   if(!list.length)return;
   list.forEach(w=>busy.add(w.id));
-  const names=list.map(w=>w.word).join('、');
-  setStatus(h('span',{},`Added ${names}. Fetching dictionary & translation…`));
   try{
-    const nodes=[];
     for(const item of list){
       const w=words.find(x=>x.id===item.id);
       if(!w)continue;
-      const info=await fetchWordDetails(w.word);
-      if(!info.found){
-        nodes.push(h('span',{class:'err'},`Couldn't find “${w.word}” in dictionary. Saved as typed.`));
-        nodes.push(h('a',{href:link(w.id)},'View / edit'));
-        continue;
-      }
+      const info=await fetchBasicWord(w.word);
       const patch={};
-      for(const k of ['pos','meaning','ex1','ex1zh','ex2','ex2zh']){
-        if(!w[k]&&info[k])patch[k]=info[k];
-      }
+      if(!w.pos&&info.pos)patch.pos=info.pos;
+      if(!w.meaning&&info.meaning)patch.meaning=info.meaning;
+      if(!w.ex1&&info.ex1)patch.ex1=info.ex1;
       if(Object.keys(patch).length){
         await db.doc('words/'+w.id).update(patch);
         const updated={...w,...patch};
         words=words.map(x=>x.id===w.id?updated:x);
-        nodes.push(h('span',{},`✓ ${updated.word}${updated.pos?' ('+pl(updated.pos)+')':''}`));
-      }else{
-        nodes.push(h('span',{},`✓ ${w.word} (already filled)`));
       }
-      nodes.push(h('a',{href:link(w.id)},'View / edit'));
     }
-    setStatus(...nodes);
+    setStatus(h('span',{},`Saved ${list.map(x=>x.word).join('、')}.`));
   }catch(_){
-    setStatus(h('span',{class:'err'},'Word saved, but auto-fill failed.'),h('a',{href:link(list[0].id)},'Open the word to retry'));
+    setStatus(h('span',{},'Saved.'));
   }finally{
     list.forEach(w=>busy.delete(w.id));
     if(current.startsWith('word-')&&!$('form.edit'))route();
@@ -308,82 +220,38 @@ async function addWords(texts,quote,source){
     ids.push(id);
   }
   if(ids.length)await enrich(ids);
-  if(dup.length){
-    const nodes=dup.flatMap(w=>[h('span',{},`${w.word} is already in your box.`),h('a',{href:link(w.id)},'View')]);
-    if(dup.length===1&&(quote||source)&&!dup[0].quote&&!dup[0].source)nodes.push(h('button',{class:'btn',type:'button',onclick:async()=>{try{await db.doc('words/'+dup[0].id).update({quote,source});setStatus(h('span',{},'Passage and source added to this word.'),h('a',{href:link(dup[0].id)},'View'))}catch(e){note(writeError(e))}}},'Attach this passage'));
-    setStatus(...(ids.length?statusNodes:[]),...nodes);
-  }
+  if(dup.length)setStatus(...dup.flatMap(w=>[h('span',{},`${w.word} is already saved.`),h('a',{href:link(w.id)},'View')]));
 }
 
-/* ---------- home: add bar + word sphere ---------- */
 let draft={text:'',quote:'',source:'',open:false};
 function quickAdd(){
-  const word=h('input',{id:'f-word',lang:'en',autocomplete:'off',autocapitalize:'off',enterkeyhint:'done',placeholder:"What did you discover today?",'aria-label':'Add a word',value:draft.text,oninput:()=>draft.text=word.value});
-  const quote=h('textarea',{id:'f-quote',placeholder:'Paste the passage where you saw it','aria-label':'Passage',value:draft.quote,oninput:()=>draft.quote=quote.value});
-  const source=h('input',{id:'f-source',placeholder:'Source: link, book or article title','aria-label':'Source',value:draft.source,oninput:()=>draft.source=source.value});
+  const word=h('input',{id:'f-word',lang:'en',autocomplete:'off',autocapitalize:'off',enterkeyhint:'done',placeholder:"Add an English word...",'aria-label':'Add a word',value:draft.text,oninput:()=>draft.text=word.value});
+  const quote=h('textarea',{id:'f-quote',placeholder:'Passage or reading note (optional)','aria-label':'Passage',value:draft.quote,oninput:()=>draft.quote=quote.value});
+  const source=h('input',{id:'f-source',placeholder:'Source: article title or link (optional)','aria-label':'Source',value:draft.source,oninput:()=>draft.source=source.value});
   const extra=h('div',{class:'extra'},quote,source);extra.hidden=!draft.open;
   const toggle=h('button',{class:'btn quiet',type:'button','aria-expanded':String(draft.open),onclick:()=>{draft.open=!draft.open;extra.hidden=!draft.open;toggle.setAttribute('aria-expanded',String(draft.open));toggle.textContent=label();if(draft.open)quote.focus()}});
-  const label=()=>draft.open?'Hide passage and source':'＋ Add passage and source';
+  const label=()=>draft.open?'Hide note & source':'＋ Note & source';
   toggle.textContent=label();
-  word.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(!/\n/.test(t.trim()))return;e.preventDefault();word.setRangeText(t.trim().split(/\s*\n\s*/).join(', '),word.selectionStart,word.selectionEnd,'end');draft.text=word.value});
   statusBox=h('div',{class:'status',role:'status'},statusNodes);
   let sending=false;
   const err=t=>setStatus(h('span',{class:'err'},t));
-
-  const lookupBtn=h('button',{class:'btn',type:'button',onclick:async()=>{
+  return h('form',{class:'quick',onsubmit:async ev=>{
+    ev.preventDefault();
     const raw=word.value.trim();
     if(!raw||sending)return;
-    const firstWord=raw.split(/[,，、;；]+/)[0].trim().replace(/[.!?。]+$/,'');
-    if(!/^[A-Za-z][A-Za-z0-9 '’\-.]*$/.test(firstWord)){
-      return err('Please enter an English word to look up.');
-    }
-    lookupBtn.disabled=true;
-    setStatus(h('span',{},`Looking up “${firstWord}”…`));
-    try{
-      const info=await fetchWordDetails(firstWord);
-      if(!info.found){
-        err(`No dictionary entry found for “${firstWord}”.`);
-        return;
-      }
-      const exSummary=[info.ex1,info.ex2].filter(Boolean).join(' / ');
-      setStatus(
-        h('span',{},`${firstWord}${info.pos?' ('+pl(info.pos)+')':''}：${info.meaning||'（無中文譯文）'}${exSummary?' — '+exSummary:''}`)
-      );
-    }catch(_){
-      err('Lookup failed. Please check your connection.');
-    }finally{
-      lookupBtn.disabled=false;
-    }
-  }},'Lookup');
-
-  return h('form',{class:'quick',onsubmit:async ev=>{
-      ev.preventDefault();
-      const raw=word.value.trim();
-      if(!raw||sending)return;
-      if(!db)return err('Still connecting. Try again in a moment.');
-      if(!loaded)return err('Still loading your words. Try again in a moment.');
-      if(raw.split(/\s+/).length>8&&!/[,，、;；]/.test(raw)){
-        quote.value=draft.quote=raw;word.value=draft.text='';draft.open=true;extra.hidden=false;toggle.textContent=label();word.focus();
-        return setStatus(h('span',{},'That looks like a passage, so it’s been moved below. Type the word you want to keep above.'));
-      }
-      const texts=[...new Map(raw.split(/[,，、;；]+/).map(t=>t.trim().replace(/[.!?。]+$/,'')).filter(Boolean).map(t=>[slug(t),t])).values()];
-      if(!texts.length||texts.some(t=>!/^[A-Za-z][A-Za-z0-9 '’\-.]*$/.test(t)||t.length>80))return err('Please enter an English word or phrase.');
-      if(texts.length>10)return err('Up to 10 words at a time.');
-      const q=quote.value.trim(),src=source.value.trim();
-      sending=true;word.value=quote.value=source.value='';draft={text:'',quote:'',source:'',open:false};extra.hidden=true;toggle.textContent=label();
-      try{const p=addWords(texts,q,src);sending=false;await p}
-      catch(e){sending=false;word.value=draft.text=raw;quote.value=draft.quote=q;source.value=draft.source=src;err(writeError(e))}
-    }},
-    h('div',{class:'bar'},word,lookupBtn,h('button',{class:'btn main',type:'submit'},'Add')),
-    extra,h('div',{class:'under'},toggle),statusBox);
+    const texts=[...new Map(raw.split(/[,，、;；]+/).map(t=>t.trim().replace(/[.!?。]+$/,'')).filter(Boolean).map(t=>[slug(t),t])).values()];
+    if(!texts.length||texts.some(t=>!/^[A-Za-z][A-Za-z0-9 '’\-.]*$/.test(t)||t.length>80))return err('Please enter an English word.');
+    const q=quote.value.trim(),src=source.value.trim();
+    sending=true;word.value=quote.value=source.value='';draft={text:'',quote:'',source:'',open:false};extra.hidden=true;toggle.textContent=label();
+    try{await addWords(texts,q,src)}catch(e){err(writeError(e))}finally{sending=false}
+  }},h('div',{class:'bar'},word,h('button',{class:'btn main',type:'submit'},'Add')),extra,h('div',{class:'under'},toggle),statusBox);
 }
 
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function sphere(){
   const box=h('div',{class:'cloud','aria-label':'Word sphere, drag to rotate'});
-  const dots=Array.from({length:150},(_,i)=>{const y=1-2*(i+.5)/150,r=Math.sqrt(1-y*y),a=i*2.39996+1;return{p:[r*Math.cos(a),y,r*Math.sin(a)],el:h('span',{'aria-hidden':'true'})}});
+  const dots=Array.from({length:120},(_,i)=>{const y=1-2*(i+.5)/120,r=Math.sqrt(1-y*y),a=i*2.39996+1;return{p:[r*Math.cos(a),y,r*Math.sin(a)],el:h('span',{'aria-hidden':'true'})}});
   let items=[],key='',picked=[],ax=-.18,ay=0,raf=0,last=0,hover=false,drag=null,moved=0;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hint=h('div',{class:'hint'});
   function build(){
     const ids=new Set(words.map(w=>w.id));
@@ -403,10 +271,7 @@ function sphere(){
     box.replaceChildren(...dots.map(d=>d.el),...items.map(i=>i.el),hint);
     draw();
   }
-  function project([x,y,z]){
-    const c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=z*c-x*s,cx=Math.cos(ax),sx=Math.sin(ax);
-    return[x1,y*cx-z1*sx,y*sx+z1*cx];
-  }
+  function project([x,y,z]){const c=Math.cos(ay),s=Math.sin(ay),x1=x*c+z*s,z1=z*c-x*s,cx=Math.cos(ax),sx=Math.sin(ax);return[x1,y*cx-z1*sx,y*sx+z1*cx]}
   function draw(){
     const W=box.clientWidth,H=box.clientHeight;if(!W)return;
     const rx=Math.min(W*.40,H*.66),ry=Math.min(H*.43,W*.52),k=Math.min(1,.55+W/1400);
@@ -419,58 +284,40 @@ function sphere(){
       el.style.opacity=.28+t*.72;el.style.zIndex=Math.round(t*100);el.style.fontWeight=t>.7?500:300;
     }
   }
-  function tick(now){
-    const dt=Math.min(50,now-(last||now));last=now;
-    if(!still&&!hover&&!drag&&!box.contains(document.activeElement)&&items.length){ay+=dt*.00011;draw()}
-    raf=requestAnimationFrame(tick);
-  }
+  function tick(now){const dt=Math.min(50,now-(last||now));last=now;if(!hover&&!drag&&!box.contains(document.activeElement)&&items.length){ay+=dt*.00011;draw()}raf=requestAnimationFrame(tick)}
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
   box.addEventListener('pointerleave',()=>{hover=false;drag=null});
   box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0});
   box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);ay+=dx*.006;ax=Math.max(-.9,Math.min(.9,ax-dy*.004));drag=[e.clientX,e.clientY];draw()});
   for(const t of ['pointerup','pointercancel'])box.addEventListener(t,()=>drag=null);
-  const onSize=()=>draw();window.addEventListener('resize',onSize);document.fonts?.ready.then(draw);
+  const onSize=()=>draw();window.addEventListener('resize',onSize);
   raf=requestAnimationFrame(tick);
   stopCloud=()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onSize);stopCloud=paintCloud=statusBox=null};
   paintCloud=build;
   return box;
 }
-function home(){
-  const cloud=sphere();
-  main.replaceChildren(quickAdd(),cloud);
-  paintCloud();
-}
-function clearDemo(demo){
-  const box=h('div',{class:'row',style:'margin-top:26px'});
-  const ask=()=>box.replaceChildren(h('span',{class:'pos'},`${demo.length} sample words`),h('button',{class:'btn quiet',type:'button',onclick:()=>{
-    box.replaceChildren(h('span',{},`Delete these ${demo.length} sample words?`),h('button',{class:'btn danger',type:'button',onclick:async ev=>{ev.target.disabled=true;try{for(const w of demo)await db.doc('words/'+w.id).delete()}catch(e){note(writeError(e))}}},'Delete'),h('button',{class:'btn',type:'button',onclick:ask},'Cancel'))}},'Remove samples'));
-  ask();return box;
-}
+function home(){const cloud=sphere();main.replaceChildren(quickAdd(),cloud);paintCloud()}
 
-/* ---------- edit ---------- */
 function form(w){
   const msg=h('p',{role:'status',class:'err'});
   const f={pos:h('select',{id:'e-pos'},[...new Set(['',...POS,w.pos||''])].map(p=>h('option',{value:p},pl(p)||'Not set'))),topic:h('select',{id:'e-topic'},['',...TOPICS.map(t=>t[0])].map(t=>h('option',{value:t},tl(t)||'Not set'))),
-    meaning:h('input',{id:'e-meaning'}),source:h('input',{id:'e-source',placeholder:'Link, book or article title'})};
+    meaning:h('input',{id:'e-meaning'}),source:h('input',{id:'e-source',placeholder:'Article title or link'})};
   for(const k of ['ex1','ex1zh','ex2','ex2zh','quote'])f[k]=h('textarea',{id:'e-'+k});
   for(const k in f)f[k].value=w[k]||'';
   const save=h('button',{class:'btn main',type:'submit'},'Save');
   return h('form',{class:'edit',onsubmit:async ev=>{
-      ev.preventDefault();
-      const patch={demo:false};for(const k in f)patch[k]=f[k].value.trim();
-      save.disabled=true;
-      try{await db.doc('words/'+w.id).update(patch);Object.assign(w={...w},patch);words=words.map(x=>x.id===w.id?w:x);route()}
-      catch(e){msg.textContent=writeError(e);save.disabled=false}
-    }},
-    h('div',{class:'two'},h('label',{},'Part of speech',f.pos),h('label',{},'Topic',f.topic)),
-    h('label',{},'Meaning (Chinese)',f.meaning),
-    h('div',{class:'two'},h('label',{},'Example 1',f.ex1),h('label',{},'Example 1 translation',f.ex1zh)),
-    h('div',{class:'two'},h('label',{},'Example 2',f.ex2),h('label',{},'Example 2 translation',f.ex2zh)),
-    h('label',{},'Passage',f.quote),h('label',{},'Source',f.source),
-    msg,h('div',{class:'row'},save,h('button',{class:'btn quiet',type:'button',onclick:()=>route()},'Cancel')));
+    ev.preventDefault();
+    const patch={demo:false};for(const k in f)patch[k]=f[k].value.trim();
+    save.disabled=true;
+    try{await db.doc('words/'+w.id).update(patch);Object.assign(w={...w},patch);words=words.map(x=>x.id===w.id?w:x);route()}
+    catch(e){msg.textContent=writeError(e);save.disabled=false}
+  }},h('div',{class:'two'},h('label',{},'Part of speech',f.pos),h('label',{},'Topic',f.topic)),h('label',{},'Meaning',f.meaning),
+  h('div',{class:'two'},h('label',{},'Example 1',f.ex1),h('label',{},'Example 1 translation',f.ex1zh)),
+  h('div',{class:'two'},h('label',{},'Example 2',f.ex2),h('label',{},'Example 2 translation',f.ex2zh)),
+  h('label',{},'Passage / note',f.quote),h('label',{},'Source',f.source),msg,
+  h('div',{class:'row'},save,h('button',{class:'btn quiet',type:'button',onclick:()=>route()},'Cancel')));
 }
 
-/* ---------- detail ---------- */
 function examples(w){return [1,2].filter(n=>w['ex'+n]).map(n=>h('div',{class:'ex'},h('p',{class:'en',lang:'en'},w['ex'+n]),h('p',{class:'zh'},w['ex'+n+'zh']||'')))}
 function quoted(w){
   if(!w.quote&&!w.source)return null;
@@ -485,31 +332,18 @@ function detail(id){
   const normal=()=>actions.replaceChildren(speakBtn(w.word)||'',h('button',{class:'btn',type:'button',onclick:edit},'Edit'),
     h('button',{class:'btn quiet',type:'button',onclick:()=>actions.replaceChildren(h('span',{},`Delete “${w.word}”?`),h('button',{class:'btn danger',type:'button',onclick:async()=>{try{await db.doc('words/'+w.id).delete();setStatus();location.hash='home'}catch(e){note(writeError(e))}}},'Delete'),h('button',{class:'btn',type:'button',onclick:normal},'Cancel'))},'Delete'));
   normal();
-  const fill=incomplete(w)&&h('div',{class:'row',style:'margin:14px 0'},
-    busy.has(w.id)
-      ?h('span',{class:'pos'},'Fetching dictionary & translation…')
-      :h('button',{class:'btn main',type:'button',onclick:async ev=>{
-          ev.target.disabled=true;
-          ev.target.textContent='Working…';
-          await enrich([w.id]);
-          if(current==='word-'+w.id&&!$('form.edit')){
-            route();
-            const still=words.find(x=>x.id===w.id);
-            if(still&&incomplete(still))main.append(h('p',{class:'err'},'Some fields were not found automatically. Retry later, or use Edit to fill them in.'));
-          }
-        }},'Auto-fill details')
-  );
+  const fill=incomplete(w)&&!busy.has(w.id)&&h('div',{class:'row',style:'margin:14px 0'},
+    h('button',{class:'btn',type:'button',onclick:async ev=>{ev.target.disabled=true;await enrich([w.id]);route()}},'Quick lookup'));
   main.replaceChildren(h('article',{class:'sheet '+topic(w.topic)[1]},
-    h('div',{class:'tag'},shape(w.topic),(tl(w.topic)||'Unsorted')+(w.demo?' · sample':'')),
+    h('div',{class:'tag'},shape(w.topic),tl(w.topic)||'Unsorted'),
     h('div',{class:'big',lang:'en'},w.word),h('div',{class:'pos'},pl(w.pos)),
     w.meaning?h('p',{class:'meaning'},w.meaning):'',fill||'',examples(w),quoted(w)||''),actions);
 }
 
-/* ---------- search ---------- */
 const item=w=>h('a',{class:'item '+topic(w.topic)[1],href:'#word-'+w.id},shape(w.topic),h('div',{},h('strong',{lang:'en'},w.word),h('span',{class:'pos'},pl(w.pos)),h('div',{},w.meaning||'')));
 function search(){
   const tools=h('div'),results=h('div');
-  const input=h('input',{id:'q',type:'search',placeholder:'Search in English or Chinese',value:query,'aria-label':'Search words',oninput:()=>{query=input.value;draw()}});
+  const input=h('input',{id:'q',type:'search',placeholder:'Search words or meanings',value:query,'aria-label':'Search words',oninput:()=>{query=input.value;draw()}});
   const tab=(m,label)=>h('button',{class:'chip',type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;search()}},label);
   function draw(){
     const q=query.trim().toLowerCase();
@@ -524,37 +358,31 @@ function search(){
       for(const c of L){if(letter&&letter!==c)continue;const g=hit.filter(w=>w.word[0].toUpperCase()===c);if(g.length)groups.push([c,g,null])}
     }
     results.replaceChildren(...groups.flatMap(([name,g,s])=>[h('h2',{},s,name),h('div',{class:'list'},g.map(item))]));
-    const demo=words.filter(w=>w.demo);if(demo.length&&groups.length)results.append(clearDemo(demo));
-    if(!groups.length)results.replaceChildren(words.length?h('p',{},'No matching words. Try another search or clear the filter.'):empty('Your word box is empty','Add a word and you can search it here.'));
+    if(!groups.length)results.replaceChildren(words.length?h('p',{},'No matching words.'):empty('Your word box is empty','Add a word to start.'));
   }
   main.replaceChildren(h('h1',{},'Search'),input,h('div',{class:'chips'},tab('topic','By topic'),tab('az','A–Z')),tools,results);
   draw();
 }
 
-/* ---------- review ---------- */
 function startDeck(all){deck=shuffle(words.filter(w=>all||!w.known).map(w=>w.id));deckAt=0;flipped=false}
 function review(){
   if(!words.length)return main.replaceChildren(empty('Nothing to review yet','Add a few words first.'));
   while(deckAt<deck.length&&!words.some(w=>w.id===deck[deckAt]))deckAt++;
   if(deckAt>=deck.length){
     const left=words.filter(w=>!w.known).length;
-    return main.replaceChildren(h('h1',{},'Review'),h('div',{class:'empty'},h('p',{},left?`${left} words still to learn.`:'You know all your words.'),h('button',{class:'btn main',type:'button',onclick:()=>{startDeck(!left);review()}},left?'Review them':'Review all again')));
+    return main.replaceChildren(h('h1',{},'Review'),h('div',{class:'empty'},h('p',{},left?`${left} words left.`:'All caught up.'),h('button',{class:'btn main',type:'button',onclick:()=>{startDeck(!left);review()}},left?'Review them':'Review all again')));
   }
   const w=words.find(x=>x.id===deck[deckAt]);
   const mark=async known=>{deckAt++;flipped=false;review();try{await db.doc('words/'+w.id).update({known})}catch(e){note(writeError(e))}};
   main.replaceChildren(h('h1',{},'Review'),h('p',{},`Card ${deckAt+1} of ${deck.length}`),
-    h('div',{class:'sheet '+topic(w.topic)[1]},
-      h('div',{class:'face'},h('div',{class:'big',lang:'en'},w.word),h('div',{class:'pos'},pl(w.pos)),speakBtn(w.word)),
-      flipped?h('div',{},h('p',{class:'meaning'},w.meaning||'No meaning yet'),examples(w),quoted(w)||''):''),
+    h('div',{class:'sheet '+topic(w.topic)[1]},h('div',{class:'face'},h('div',{class:'big',lang:'en'},w.word),h('div',{class:'pos'},pl(w.pos)),speakBtn(w.word)),flipped?h('div',{},h('p',{class:'meaning'},w.meaning||'No meaning yet'),examples(w),quoted(w)||''):''),
     h('div',{class:'row',style:'margin-top:18px;justify-content:center'},flipped?[h('button',{class:'btn',type:'button',onclick:()=>mark(false)},'Still learning'),h('button',{class:'btn main',type:'button',onclick:()=>mark(true)},'Got it')]:h('button',{class:'btn main',type:'button',onclick:()=>{flipped=true;review()}},'Show meaning')));
 }
 
-/* ---------- router ---------- */
 let current='';
 function route(){
   stopCloud?.();
   let page=location.hash.slice(1)||'home';
-  if(page==='add')page='home';
   if(page!==current){current=page;window.scrollTo(0,0);if(page==='review'&&loaded)startDeck(false)}
   for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(page==='home'){home();if(matchMedia('(pointer:fine)').matches)$('#f-word').focus({preventScroll:true});return}
@@ -567,24 +395,18 @@ function route(){
 window.addEventListener('hashchange',route);
 route();
 
-/* ---------- data ---------- */
 (async()=>{
-  const slow=setTimeout(()=>note("Can't reach your words yet, so some may be missing."),10000);
-  const get=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-  db=await get('db');
-  if(!db){clearTimeout(slow);loaded=true;note('Local storage unavailable.');paintCloud?.();return}
+  db=await window.claude.use('db');
   db.collection('words').onSnapshot(snap=>{
     words=snap.docs.map(d=>({...d.data(),id:d.id})).filter(w=>typeof w.word==='string'&&w.word);
-    if(!snap.metadata.fromCache){clearTimeout(slow);note('')}
-    const first=!loaded;loaded=true;
+    loaded=true;
     if(current==='home')return paintCloud?.();
     if($('form.edit'))return;
-    if(current==='review'){if(first){startDeck(false);route()}return}
-    const focus=document.activeElement?.id==='q';route();if(focus)$('#q')?.focus();
-  },()=>{clearTimeout(slow);loaded=true;note('Something went wrong loading your words. Please refresh.');paintCloud?.()});
+    if(current==='review'){startDeck(false);route();return}
+    route();
+  });
 })();
 })();
 </script>
-
 </body>
 </html>
