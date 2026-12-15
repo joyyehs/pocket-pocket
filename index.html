@@ -183,6 +183,26 @@ async function translateToZhTW(text){
   }
 }
 
+async function fetchFallbackExamples(word, limit = 2) {
+  try {
+    const url = `https://tatoeba.org/en/api_v0/search?from=eng&query=${encodeURIComponent(word)}&sort=relevance`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const list = [];
+    for (const item of (data.results || [])) {
+      const text = (item.text || '').trim();
+      if (text && text.length <= 140 && !list.includes(text)) {
+        list.push(text);
+        if (list.length >= limit) break;
+      }
+    }
+    return list;
+  } catch (_) {
+    return [];
+  }
+}
+
 async function fetchWordDetails(wordText){
   const clean=wordText.trim();
   const dictUrl=`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`;
@@ -212,6 +232,14 @@ async function fetchWordDetails(wordText){
       if(examples.length>=2&&firstDefEn&&rawPos)break;
     }
     if(examples.length>=2&&firstDefEn&&rawPos)break;
+  }
+
+  // 若字典例句不足 2 句，自動從 Tatoeba 補齊
+  if(examples.length<2){
+    const extra=await fetchFallbackExamples(clean,2-examples.length);
+    for(const ex of extra){
+      if(!examples.includes(ex)&&examples.length<2)examples.push(ex);
+    }
   }
 
   const pos=POS_MAP[rawPos]||(clean.includes(' ')?'phr. 片語':(rawPos?'其他':''));
